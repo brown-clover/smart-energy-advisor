@@ -1,0 +1,71 @@
+MATHEMATICAL DERIVATION BEFORE IMPLEMENTATION
+
+1. Energy Consumption Model
+
+Let:
+E(t) = total electrical energy consumed (kWh)
+P(t) = power consumption rate (kW)
+t    = time (days)
+
+The rate of change of energy consumption is given by:
+
+dE(t)/dt = P(t)
+
+
+2. Case of Constant Power Usage
+
+Assuming the power consumption is constant:
+
+P(t) = P
+
+Then the differential equation becomes:
+
+dE/dt = P
+
+Integrating both sides with respect to time:
+
+∫ dE = ∫ P dt
+
+E(t) = Pt + C
+
+Where C is the constant of integration representing initial energy consumption.
+
+If the initial energy at t = 0 is zero:
+
+E(0) = 0
+
+Then:
+
+E(t) = Pt
+
+
+3. Discrete-Time Approximation (Numerical Method)
+
+Electricity consumption data is recorded at discrete time intervals.
+Using Euler’s numerical method, the continuous model is approximated as:
+
+Eₙ₊₁ = Eₙ + PΔt
+
+Where:
+Eₙ   = energy at time step n
+Δt   = time step (1 day)
+
+This equation is used to estimate energy accumulation over time.
+
+
+4. Frequency Analysis Using Fourier Transform
+
+Electricity consumption often exhibits periodic patterns such as daily or weekly cycles.
+Given a discrete time signal x(n), the Discrete Fourier Transform (DFT) is defined as:
+
+X(f) = Σₙ₌₀ⁿ⁻¹ x(n) e^(−j2πfn/N)
+
+The Fast Fourier Transform (FFT) is an efficient algorithm used to compute the DFT
+and identify dominant frequencies in electricity consumption data.
+
+
+5. Justification for Forecasting Models
+
+The presence of dominant frequency components indicates seasonality in electricity usage.
+This justifies the use of seasonal time-series forecasting models, such as SARIMAX,
+for predicting future electricity consumption.
